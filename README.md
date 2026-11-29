@@ -1,59 +1,57 @@
-# Software Testing Semester Project Starter
+# Ticket Booking System - Milestone 1
 
-This repository contains the setup and templates for the semester Ticket Booking System project. It provides configuration and guidance only. It does **not** provide solutions to the assessed requirements.
+Semester project for **Software Testing (2010031410)**.
+Milestone 1 focuses on Test-Driven Development, testable design with
+dependency injection, and mocking.
 
-## Quick start
+## Team
 
-### Requirements
+- Hadeel Nabil Saadeddin Jarrar (ID 2431380, GitHub: `hadeeljr`)
+- Shahrazad Fayez Khanfar (ID 2431643, GitHub: `shahrazad-77`)
 
-- Java 17 or later
-- Maven 3.9 or later
-- Git
+## Technologies
 
-Check your installation:
+- Java
+- Maven
+- JUnit 5
+- Mockito
 
-```bash
-java -version
-mvn -version
-git --version
-```
+## How to build and run the tests
 
-Run all tests:
-
-```bash
-mvn clean test
-```
-
-Generate the optional JaCoCo report:
+Make sure a JDK and Maven are installed, then run this command from the
+project root (the folder that contains `pom.xml`):
 
 ```bash
-mvn clean test jacoco:report
+mvn test
 ```
 
-The HTML report will be available at `target/site/jacoco/index.html`.
+All tests should pass and Maven should print `BUILD SUCCESS`.
 
-## Where to work
+## Project structure
 
-- Production code: `src/main/java/edu/course/booking/`
-- Test code: `src/test/java/edu/course/booking/`
-- Report and submission templates: `docs/templates/`
-- Student guides: `docs/guides/`
+- `src/main/java/edu/course/booking/`
+  - `BookingManager`: processes a booking request.
+  - `BookingRequest`: customer ID, event ID, number of tickets, price per ticket.
+  - `IPaymentGateway`, `INotificationService`, `IEventRepository`:
+    interfaces injected into `BookingManager` through its constructor.
+- `src/test/java/edu/course/booking/`
+  - `BookingManagerTest`: JUnit 5 tests that replace the three dependencies
+    with Mockito mocks.
+- `src/main/java/edu/course/example/` and `src/test/java/edu/course/example/`:
+  the example provided with the starter project (not part of the assessed system).
 
-You may add small supporting classes and packages when needed. Do not add a GUI, database, REST API, or real external integrations.
+## Implemented behaviors
 
-## Suggested workflow
+- **M1-US1 Successful booking:** the event is checked, the payment is
+  processed with the calculated total, the booking is saved, a confirmation
+  is sent, and the transaction ID is returned.
+- **M1-US2 Invalid request:** an invalid request throws
+  `IllegalArgumentException` before any dependency is used.
+- **M1-US3 Sold-out event:** a sold-out event throws `IllegalStateException`;
+  no payment, saving, or confirmation happens.
+- **M1-US4 Failed payment:** an exception thrown by the payment gateway
+  propagates; nothing is saved and no confirmation is sent.
 
-1. Read `PROJECT_SPECIFICATION.md`.
-2. Add all team members to the repository.
-3. Complete `docs/templates/TEAM_CONTRIBUTION_MATRIX.md` as work progresses.
-4. For TDD work, commit the failing test, the minimum implementation, and any meaningful refactoring.
-5. Run `mvn clean test` before pushing.
-6. Complete the report, manifest, AI declaration/log, and checklist.
-7. Create the Moodle submission using the script in `scripts/` or the equivalent commands in the submission guide.
+## Report
 
-## Important
-
-- Do not commit passwords, tokens, private data, or build output.
-- All group members must make meaningful commits from their own accounts.
-- AI-assisted work must be reviewed, verified, and disclosed as required by the specification.
-- The submitted commit hash must match the assessed repository state.
+The Milestone 1 report is in `docs/report.pdf`.
