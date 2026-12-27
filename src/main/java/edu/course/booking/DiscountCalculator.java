@@ -17,6 +17,10 @@ public class DiscountCalculator {
             discount += 3;
         }
 
+        if (customerType == CustomerType.PREMIUM) {
+            discount += 5;
+        }
+
         return discount;
     }
 }
