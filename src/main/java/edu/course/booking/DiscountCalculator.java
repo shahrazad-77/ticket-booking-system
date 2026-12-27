@@ -7,6 +7,12 @@ public class DiscountCalculator {
             int totalOrdersInLastYear,
             boolean subscribedToNewsletter) {
 
-        return 5;
+        int discount = 5;
+
+        if (subscribedToNewsletter) {
+            discount += 2;
+        }
+
+        return discount;
     }
 }
