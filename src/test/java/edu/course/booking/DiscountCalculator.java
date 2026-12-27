@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class DiscountCalculatorTest {
 
     @Test
-    void shouldApplyBaseDiscountForNewCustomer() {
+    void baseDiscount() {
         // Arrange
         DiscountCalculator calculator = new DiscountCalculator();
 
@@ -21,4 +21,21 @@ class DiscountCalculatorTest {
         // Assert
         assertEquals(5, discount);
     }
+
+    @Test
+    void newsletterDiscount() {
+        // Arrange
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        // Act
+        int discount = calculator.calculateDiscountPercentage(
+                CustomerType.NEW,
+                0,
+                true
+        );
+
+        // Assert
+        assertEquals(7, discount);
+    }
 }
+
