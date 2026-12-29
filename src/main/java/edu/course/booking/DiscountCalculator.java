@@ -7,6 +7,10 @@ public class DiscountCalculator {
             int totalOrdersInLastYear,
             boolean subscribedToNewsletter) {
 
+        if (customerType == null) {
+            throw new IllegalArgumentException("Customer type cannot be null");
+        }
+
         if (totalOrdersInLastYear < 0) {
             throw new IllegalArgumentException("Orders cannot be negative");
         }
