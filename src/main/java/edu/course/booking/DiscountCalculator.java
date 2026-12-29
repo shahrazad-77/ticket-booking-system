@@ -7,6 +7,10 @@ public class DiscountCalculator {
             int totalOrdersInLastYear,
             boolean subscribedToNewsletter) {
 
+        if (totalOrdersInLastYear < 0) {
+            throw new IllegalArgumentException("Orders cannot be negative");
+        }
+
         int discount = 5;
 
         if (subscribedToNewsletter) {
