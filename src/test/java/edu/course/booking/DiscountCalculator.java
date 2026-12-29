@@ -207,5 +207,17 @@ class DiscountCalculatorTest {
 
         assertEquals(5, discount);
     }
+
+    @Test
+    void oneNegativeOrder() {
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> calculator.calculateDiscountPercentage(
+                        CustomerType.NEW, -1, false
+                )
+        );
+    }
 }
 
