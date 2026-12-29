@@ -1,7 +1,7 @@
 package edu.course.booking;
 
 import org.junit.jupiter.api.Test;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class DiscountCalculatorTest {
@@ -88,6 +88,19 @@ class DiscountCalculatorTest {
         );
 
         assertEquals(15, discount);
+    }
+
+    @Test
+    void invalidOrders() {
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        assertThrows(IllegalArgumentException.class, () ->
+                calculator.calculateDiscountPercentage(
+                        CustomerType.REGULAR,
+                        -1,
+                        false
+                )
+        );
     }
 }
 
