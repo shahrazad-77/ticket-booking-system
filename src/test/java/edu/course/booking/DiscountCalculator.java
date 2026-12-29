@@ -102,5 +102,18 @@ class DiscountCalculatorTest {
                 )
         );
     }
+
+    @Test
+    void invalidCustomerType() {
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        assertThrows(IllegalArgumentException.class, () ->
+                calculator.calculateDiscountPercentage(
+                        null,
+                        0,
+                        false
+                )
+        );
+    }
 }
 
