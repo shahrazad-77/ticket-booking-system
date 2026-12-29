@@ -76,5 +76,18 @@ class DiscountCalculatorTest {
 
         assertEquals(13, discount);
     }
+
+    @Test
+    void maxDiscount() {
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        int discount = calculator.calculateDiscountPercentage(
+                CustomerType.PREMIUM,
+                10,
+                true
+        );
+
+        assertEquals(15, discount);
+    }
 }
 
