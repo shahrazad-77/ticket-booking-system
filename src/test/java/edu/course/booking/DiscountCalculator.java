@@ -3,6 +3,9 @@ package edu.course.booking;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
 
 class DiscountCalculatorTest {
 
@@ -127,6 +130,27 @@ class DiscountCalculatorTest {
                         false
                 )
         );
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "NEW, 0, false, 5",
+            "NEW, 0, true, 7",
+            "REGULAR, 0, false, 8",
+            "PREMIUM, 0, false, 10",
+            "REGULAR, 10, false, 13",
+            "PREMIUM, 10, true, 15"
+    })
+    void discountCalculation(CustomerType type, int orders,
+                             boolean newsletter, int expected) {
+
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        int discount = calculator.calculateDiscountPercentage(
+                type, orders, newsletter
+        );
+
+        assertEquals(expected, discount);
     }
 }
 
