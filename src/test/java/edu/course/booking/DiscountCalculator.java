@@ -63,5 +63,18 @@ class DiscountCalculatorTest {
 
         assertEquals(10, discount);
     }
+
+    @Test
+    void loyaltyDiscount() {
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        int discount = calculator.calculateDiscountPercentage(
+                CustomerType.REGULAR,
+                10,
+                false
+        );
+
+        assertEquals(13, discount);
+    }
 }
 
