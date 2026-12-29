@@ -154,7 +154,7 @@ class DiscountCalculatorTest {
     }
 
     @Test
-    void noLoyaltyDiscountAtNineOrders() {
+    void noLoyaltyAtNine() {
         DiscountCalculator calculator = new DiscountCalculator();
 
         int discount = calculator.calculateDiscountPercentage(
@@ -162,6 +162,17 @@ class DiscountCalculatorTest {
         );
 
         assertEquals(8, discount);
+    }
+
+    @Test
+    void newCustomerNineOrders() {
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        int discount = calculator.calculateDiscountPercentage(
+                CustomerType.NEW, 9, false
+        );
+
+        assertEquals(5, discount);
     }
 }
 
