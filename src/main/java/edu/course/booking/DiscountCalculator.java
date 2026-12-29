@@ -25,6 +25,6 @@ public class DiscountCalculator {
             discount += 5;
         }
 
-        return discount;
+        return Math.min(discount, 15);
     }
 }
