@@ -21,6 +21,10 @@ public class DiscountCalculator {
             discount += 5;
         }
 
+        if (totalOrdersInLastYear >= 10) {
+            discount += 5;
+        }
+
         return discount;
     }
 }
