@@ -137,9 +137,9 @@ class DiscountCalculatorTest {
             "NEW, 0, false, 5",
             "NEW, 0, true, 7",
             "REGULAR, 0, false, 8",
-            "PREMIUM, 0, false, 10",
-            "REGULAR, 10, false, 13",
-            "PREMIUM, 10, true, 15"
+            "REGULAR, 10, true, 15",
+            "PREMIUM, 0, true, 12",
+            "PREMIUM, 10, false, 15"
     })
     void discountCalculation(CustomerType type, int orders,
                              boolean newsletter, int expected) {

@@ -15,19 +15,45 @@ class BookingManagerTest {
         IPaymentGateway pg = mock(IPaymentGateway.class);
         INotificationService ns = mock(INotificationService.class);
         IEventRepository er = mock(IEventRepository.class);
-        BookingManager bm = new BookingManager(pg, ns, er);
-        BookingRequest req = new BookingRequest("C101", "E201", 2, 1500);
+        DiscountCalculator dc = new DiscountCalculator();
+
+        BookingManager bm = new BookingManager(pg, ns, er, dc);
+        BookingRequest req = new BookingRequest("C101", "E201", 2, 1500,  CustomerType.NEW, 0, false);
 
         when(er.isSoldOut("E201")).thenReturn(false);
-        when(pg.processPayment("C101", 3000)).thenReturn("TXN-001");
+        when(pg.processPayment("C101", 2850)).thenReturn("TXN-001");
 
         String res = bm.book(req);
         assertEquals("TXN-001", res);
 
         verify(er).isSoldOut("E201");
-        verify(pg).processPayment("C101", 3000);
+        verify(pg).processPayment("C101", 2850);
         verify(er).saveBooking(any());
         verify(ns).sendConfirmation(any());
+    }
+
+    @Test
+    void bookingAppliesDiscountBeforePayment() {
+        IPaymentGateway pg = mock(IPaymentGateway.class);
+        INotificationService ns = mock(INotificationService.class);
+        IEventRepository er = mock(IEventRepository.class);
+        DiscountCalculator dc = new DiscountCalculator();
+
+        BookingManager bm = new BookingManager(pg, ns, er, dc);
+
+        BookingRequest req = new BookingRequest(
+                "C101", "E201", 2, 1500,
+                CustomerType.PREMIUM, 10, true
+        );
+
+        when(er.isSoldOut("E201")).thenReturn(false);
+        when(pg.processPayment("C101", 2550)).thenReturn("TXN-002");
+
+        String result = bm.book(req);
+
+        assertEquals("TXN-002", result);
+
+        verify(pg).processPayment("C101", 2550);
     }
 
     @ParameterizedTest
@@ -37,8 +63,9 @@ class BookingManagerTest {
         IPaymentGateway pg = mock(IPaymentGateway.class);
         INotificationService ns = mock(INotificationService.class);
         IEventRepository er = mock(IEventRepository.class);
+        DiscountCalculator dc = new DiscountCalculator();
 
-        BookingManager bm = new BookingManager(pg, ns, er);
+        BookingManager bm = new BookingManager(pg, ns, er, dc);
 
         assertThrows(IllegalArgumentException.class, () -> bm.book(request));
 
@@ -64,8 +91,10 @@ class BookingManagerTest {
         IPaymentGateway pg = mock(IPaymentGateway.class);
         INotificationService ns = mock(INotificationService.class);
         IEventRepository er = mock(IEventRepository.class);
-        BookingManager bm = new BookingManager(pg, ns, er);
-        BookingRequest request = new BookingRequest("C101", "E201", 2, 1500);
+        DiscountCalculator dc = new DiscountCalculator();
+
+        BookingManager bm = new BookingManager(pg, ns, er, dc);
+        BookingRequest request = new BookingRequest("C101", "E201", 2, 1500, CustomerType.NEW, 0, false);
 
         when(er.isSoldOut("E201")).thenReturn(true);
         assertThrows(IllegalStateException.class, () -> bm.book(request));
@@ -79,18 +108,19 @@ class BookingManagerTest {
         IPaymentGateway pg = mock(IPaymentGateway.class);
         INotificationService ns = mock(INotificationService.class);
         IEventRepository er = mock(IEventRepository.class);
+        DiscountCalculator dc = new DiscountCalculator();
 
-        BookingManager bm = new BookingManager(pg, ns, er);
+        BookingManager bm = new BookingManager(pg, ns, er, dc);
 
-        BookingRequest request = new BookingRequest("C101", "E201", 2, 1500);
+        BookingRequest request = new BookingRequest("C101", "E201", 2, 1500, CustomerType.NEW, 0, false);
 
         when(er.isSoldOut("E201")).thenReturn(false);
-        when(pg.processPayment("C101", 3000)).thenThrow(new RuntimeException("Payment failed"));
+        when(pg.processPayment("C101", 2850)).thenThrow(new RuntimeException("Payment failed"));
 
 
         assertThrows(RuntimeException.class, () -> bm.book(request));
 
-        verify(pg).processPayment("C101", 3000);
+        verify(pg).processPayment("C101", 2850);
         verify(er, never()).saveBooking(any());
         verifyNoInteractions(ns);
     }

@@ -9,7 +9,6 @@ public class BookingRequest {
     private final CustomerType customerType;
     private final int totalOrdersInLastYear;
     private final boolean subscribedToNewsletter;
-    private final boolean discountEligible;
 
     public BookingRequest(String customerId, String eventId, int tickets, int pricePerTicket) {
         this.customerId = customerId;
@@ -19,7 +18,6 @@ public class BookingRequest {
         this.customerType = null;
         this.totalOrdersInLastYear = 0;
         this.subscribedToNewsletter = false;
-        this.discountEligible = false;
     }
 
     public BookingRequest(String customerId, String eventId,
@@ -34,7 +32,6 @@ public class BookingRequest {
         this.customerType = customerType;
         this.totalOrdersInLastYear = totalOrdersInLastYear;
         this.subscribedToNewsletter = subscribedToNewsletter;
-        this.discountEligible = true;
     }
 
     public String getCustomerId() {
@@ -65,7 +62,4 @@ public class BookingRequest {
         return subscribedToNewsletter;
     }
 
-    public boolean isDiscountEligible() {
-        return discountEligible;
-    }
 }
