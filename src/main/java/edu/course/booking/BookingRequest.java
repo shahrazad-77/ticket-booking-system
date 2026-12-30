@@ -15,7 +15,7 @@ public class BookingRequest {
         this.eventId = eventId;
         this.tickets = tickets;
         this.pricePerTicket = pricePerTicket;
-        this.customerType = null;
+        this.customerType =  CustomerType.NEW;
         this.totalOrdersInLastYear = 0;
         this.subscribedToNewsletter = false;
     }
