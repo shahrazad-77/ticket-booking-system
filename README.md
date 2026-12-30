@@ -1,12 +1,12 @@
-# Ticket Booking System - Milestone 1
+# Ticket Booking System
 
 Semester project for **Software Testing (2010031410)**.
-Milestone 1 focuses on Test-Driven Development, testable design with
-dependency injection, and mocking.
+Milestone 1 covers Test-Driven Development, dependency injection and mocking.
+Milestone 2 adds discounts, input space modeling and pair-wise testing.
 
 ## Team
 
-- Hadeel Nabil Saadeddin Jarrar (ID 2431380, GitHub: `hadeeljr`)
+- Hadeel Nabeel Saadeddin Jarrar (ID 2431380, GitHub: `hadeeljr`)
 - Shahrazad Fayez Khanfar (ID 2431643, GitHub: `shahrazad-77`)
 
 ## Technologies
@@ -22,7 +22,7 @@ Make sure a JDK and Maven are installed, then run this command from the
 project root (the folder that contains `pom.xml`):
 
 ```bash
-mvn test
+mvn clean test
 ```
 
 All tests should pass and Maven should print `BUILD SUCCESS`.
@@ -31,12 +31,17 @@ All tests should pass and Maven should print `BUILD SUCCESS`.
 
 - `src/main/java/edu/course/booking/`
   - `BookingManager`: processes a booking request.
-  - `BookingRequest`: customer ID, event ID, number of tickets, price per ticket.
+  - `BookingRequest`: customer ID, event ID, number of tickets, price per ticket,
+    customer type, orders in the last year, newsletter subscription.
+  - `CustomerType`: `NEW`, `REGULAR`, `PREMIUM`.
+  - `DiscountCalculator`: returns the discount percentage (maximum 15%).
   - `IPaymentGateway`, `INotificationService`, `IEventRepository`:
     interfaces injected into `BookingManager` through its constructor.
 - `src/test/java/edu/course/booking/`
   - `BookingManagerTest`: JUnit 5 tests that replace the three dependencies
     with Mockito mocks.
+  - `DiscountCalculatorTest`: discount rules, boundaries, invalid inputs and
+    the pair-wise set.
 - `src/main/java/edu/course/example/` and `src/test/java/edu/course/example/`:
   the example provided with the starter project (not part of the assessed system).
 
@@ -51,6 +56,12 @@ All tests should pass and Maven should print `BUILD SUCCESS`.
   no payment, saving, or confirmation happens.
 - **M1-US4 Failed payment:** an exception thrown by the payment gateway
   propagates; nothing is saved and no confirmation is sent.
+
+## Discount rules (Milestone 2)
+
+Base 5%, newsletter +2%, `REGULAR` +3%, `PREMIUM` +5%, 10 or more orders +5%,
+capped at 15%. A null customer type, negative orders, or `NEW` with 10 or more
+orders throws `IllegalArgumentException`.
 
 ## Report
 

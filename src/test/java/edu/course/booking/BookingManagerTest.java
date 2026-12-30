@@ -152,4 +152,27 @@ class BookingManagerTest {
         // Final amount = 101 - 5 = 96
         verify(pg).processPayment("C101", 96);
     }
+
+    @Test
+    void bookingAcceptsFiveTickets() {
+        IPaymentGateway pg = mock(IPaymentGateway.class);
+        INotificationService ns = mock(INotificationService.class);
+        IEventRepository er = mock(IEventRepository.class);
+        DiscountCalculator dc = new DiscountCalculator();
+
+        BookingManager bm = new BookingManager(pg, ns, er, dc);
+        BookingRequest request = new BookingRequest(
+                "C101", "E201", 5, 1500,
+                CustomerType.NEW, 0, false
+        );
+
+        when(er.isSoldOut("E201")).thenReturn(false);
+        when(pg.processPayment("C101", 7125)).thenReturn("TXN-004");
+
+        String result = bm.book(request);
+
+        assertEquals("TXN-004", result);
+        verify(pg).processPayment("C101", 7125);
+    }
+
 }
