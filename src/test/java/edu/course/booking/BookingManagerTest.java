@@ -119,9 +119,35 @@ class BookingManagerTest {
 
 
         assertThrows(RuntimeException.class, () -> bm.book(request));
-
+        verify(er).isSoldOut("E201");
         verify(pg).processPayment("C101", 2850);
         verify(er, never()).saveBooking(any());
         verifyNoInteractions(ns);
+    }
+
+    @Test
+    void integerDiscountTest() {
+        IPaymentGateway pg = mock(IPaymentGateway.class);
+        INotificationService ns = mock(INotificationService.class);
+        IEventRepository er = mock(IEventRepository.class);
+        DiscountCalculator dc = new DiscountCalculator();
+
+        BookingManager bm = new BookingManager(pg, ns, er, dc);
+
+        BookingRequest request = new BookingRequest(
+                "C101", "E201", 1, 101,
+                CustomerType.NEW, 0, false
+        );
+
+        when(er.isSoldOut("E201")).thenReturn(false);
+        when(pg.processPayment("C101", 96)).thenReturn("TXN-003");
+
+        String result = bm.book(request);
+
+        assertEquals("TXN-003", result);
+
+        // 101 * 5 / 100 = 5 using integer division
+        // Final amount = 101 - 5 = 96
+        verify(pg).processPayment("C101", 96);
     }
 }
