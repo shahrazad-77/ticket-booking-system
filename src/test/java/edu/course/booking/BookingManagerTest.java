@@ -76,8 +76,10 @@ class BookingManagerTest {
         return Stream.of(
                 new BookingRequest(null, "E201", 2, 1500),
                 new BookingRequest("", "E201", 2, 1500),
+                new BookingRequest("   ", "E201", 2, 1500),
                 new BookingRequest("C101", null, 2, 1500),
                 new BookingRequest("C101", "", 2, 1500),
+                new BookingRequest("C101", "   ", 2, 1500),
                 new BookingRequest("C101", "E201", 0, 1500),
                 new BookingRequest("C101", "E201", 6, 1500),
                 new BookingRequest("C101", "E201", 2, 0),
